@@ -225,7 +225,7 @@ class BitString
     
     # Dumps the stream as a binary string. Unlike __index__(), bin() will not cause int overflow.
     bin: (byte_sep='') ->
-        @flush().buf.map(bin).join(byte_sep)
+        @flush().buf.map((byte) -> ('00000000' + bin(byte)).slice(-8)).join(byte_sep)
     
     # Returns the stream as a hex string.
     hex: ->
