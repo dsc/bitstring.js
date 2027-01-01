@@ -13,7 +13,7 @@ bits.writebits(4)
 
 bits.number()       == 10478336
 bits.hex()          == '9fe30'
-bits.bin()          == '10011111111000110'
+bits.bin()          == '100111111110001100000000'
 bits.bytearray() // == [ 159, 227, 0 ]
 ```
 
@@ -118,7 +118,7 @@ Returns the stream as an Array of bytes.
 
 #### .bin(byte_sep='') -> String
 
-Dumps the stream as a binary string. Unlike `.number()`, `.bin()` will not cause int overflow.
+Dumps the stream as a binary string with eight digits per byte, including leading zeros. Unlike `.number()`, `.bin()` will not cause int overflow.
 
 
 #### .hex() -> String

@@ -216,7 +216,9 @@
     };
     prototype.bin = function(byte_sep){
       byte_sep == null && (byte_sep = '');
-      return this.flush().buf.map(bin).join(byte_sep);
+      return this.flush().buf.map(function(byte){
+        return ('00000000' + bin(byte)).slice(-8);
+      }).join(byte_sep);
     };
     prototype.hex = function(){
       return this.flush().buf.map(hex).join('');
